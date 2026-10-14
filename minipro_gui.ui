@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MiniProGUI</class>
+ <widget class="QMainWindow" name="MiniProGUI">
+  <property name="geometry">
+   <rect>
+    <x>100</x>
+    <y>100</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>T48 MiniPro Device Programmer</string>
+  </property>
+
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="root_layout">
+
+    <item>
+     <widget class="QSplitter" name="splitter">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+
+      <!-- ═══════════════════════ TAB WIDGET ═══════════════════════ -->
+      <widget class="QTabWidget" name="tabs">
+
+       <!-- ─────────────── TAB: Device Info ─────────────── -->
+       <widget class="QWidget" name="tab_device">
+        <attribute name="title"><string>Device Info</string></attribute>
+        <layout class="QVBoxLayout">
+
+         <item>
+          <widget class="QGroupBox" name="prog_group">
+           <property name="title"><string>Programmer Information</string></property>
+           <layout class="QVBoxLayout">
+            <item>
+             <layout class="QHBoxLayout">
+              <item><widget class="QPushButton" name="detect_btn"><property name="text"><string>Detect Programmer</string></property></widget></item>
+              <item><widget class="QPushButton" name="query_btn"><property name="text"><string>Query Supported Programmers</string></property></widget></item>
+              <item><widget class="QPushButton" name="hw_check_btn"><property name="text"><string>Hardware Check</string></property></widget></item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QGroupBox" name="device_group">
+           <property name="title"><string>Device Selection</string></property>
+           <layout class="QVBoxLayout">
+            <item>
+             <widget class="QLabel" name="info_label">
+              <property name="text"><string>💡 Common devices pre-loaded. Type to search or click 'Load Device List' for all 13,000+ devices</string></property>
+              <property name="wordWrap"><bool>true</bool></property>
+              <property name="styleSheet"><string>color: #64b5f6; font-style: italic;</string></property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Select Device:</string></property></widget></item>
+              <item>
+               <widget class="QComboBox" name="device_combo">
+                <property name="editable"><bool>true</bool></property>
+                <property name="minimumWidth"><number>400</number></property>
+                <property name="placeholderText"><string>Type to search (e.g., AT29C256)...</string></property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="refresh_btn">
+                <property name="text"><string>Load Device List</string></property>
+                <property name="toolTip"><string>Load all supported devices (may take a moment)</string></property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout">
+              <item><widget class="QPushButton" name="device_info_btn"><property name="text"><string>Get Device Info</string></property></widget></item>
+              <item><widget class="QPushButton" name="clear_device_btn"><property name="text"><string>Clear Selection</string></property></widget></item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QGroupBox" name="chip_group">
+           <property name="title"><string>Chip Operations</string></property>
+           <layout class="QHBoxLayout">
+            <item><widget class="QPushButton" name="read_id_btn"><property name="text"><string>Read Chip ID</string></property></widget></item>
+            <item><widget class="QPushButton" name="pin_check_btn"><property name="text"><string>Pin Contact Check</string></property></widget></item>
+            <item><widget class="QPushButton" name="blank_check_btn"><property name="text"><string>Blank Check</string></property></widget></item>
+           </layout>
+          </widget>
+         </item>
+
+         <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+        </layout>
+       </widget>
+
+       <!-- ─────────────── TAB: Read/Write ─────────────── -->
+       <widget class="QWidget" name="tab_readwrite">
+        <attribute name="title"><string>Read/Write</string></attribute>
+        <layout class="QVBoxLayout">
+
+         <item>
+          <widget class="QGroupBox" name="mem_group">
+           <property name="title"><string>Memory Type</string></property>
+           <layout class="QHBoxLayout">
+            <item><widget class="QLabel"><property name="text"><string>Memory Type:</string></property></widget></item>
+            <item>
+             <widget class="QComboBox" name="memory_type">
+              <item><property name="text"><string>code</string></property></item>
+              <item><property name="text"><string>data</string></property></item>
+              <item><property name="text"><string>config</string></property></item>
+              <item><property name="text"><string>user</string></property></item>
+              <item><property name="text"><string>calibration</string></property></item>
+             </widget>
+            </item>
+            <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+           </layout>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QGroupBox" name="format_group">
+           <property name="title"><string>File Format</string></property>
+           <layout class="QHBoxLayout">
+            <item><widget class="QLabel"><property name="text"><string>Format:</string></property></widget></item>
+            <item>
+             <widget class="QComboBox" name="file_format">
+              <item><property name="text"><string>binary (default)</string></property></item>
+              <item><property name="text"><string>ihex</string></property></item>
+              <item><property name="text"><string>srec</string></property></item>
+             </widget>
+            </item>
+            <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+           </layout>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QGroupBox" name="read_group">
+           <property name="title"><string>Read from Device</string></property>
+           <layout class="QVBoxLayout">
+            <item>
+             <layout class="QHBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Output File:</string></property></widget></item>
+              <item><widget class="QLineEdit" name="read_file"/></item>
+              <item><widget class="QPushButton" name="read_browse_btn"><property name="text"><string>Browse...</string></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout">
+              <item>
+               <widget class="QPushButton" name="read_btn">
+                <property name="text"><string>Read Device</string></property>
+                <property name="styleSheet"><string>background-color: #4CAF50; color: white; font-weight: bold;</string></property>
+               </widget>
+              </item>
+              <item><widget class="QCheckBox" name="skip_id_check"><property name="text"><string>Skip ID Check</string></property></widget></item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QGroupBox" name="write_group">
+           <property name="title"><string>Write to Device</string></property>
+           <layout class="QVBoxLayout">
+            <item>
+             <layout class="QHBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Input File:</string></property></widget></item>
+              <item><widget class="QLineEdit" name="write_file"/></item>
+              <item><widget class="QPushButton" name="write_browse_btn"><property name="text"><string>Browse...</string></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout">
+              <item><widget class="QCheckBox" name="skip_erase"><property name="text"><string>Skip Erase</string></property></widget></item>
+              <item><widget class="QCheckBox" name="skip_verify"><property name="text"><string>Skip Verify</string></property></widget></item>
+              <item><widget class="QCheckBox" name="no_id_error"><property name="text"><string>No ID Error</string></property></widget></item>
+              <item><widget class="QCheckBox" name="no_size_error"><property name="text"><string>No Size Error</string></property></widget></item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout">
+              <item>
+               <widget class="QPushButton" name="write_btn">
+                <property name="text"><string>Write to Device</string></property>
+                <property name="styleSheet"><string>background-color: #2196F3; color: white; font-weight: bold;</string></property>
+               </widget>
+              </item>
+              <item><widget class="QPushButton" name="verify_btn"><property name="text"><string>Verify Device</string></property></widget></item>
+              <item>
+               <widget class="QPushButton" name="erase_btn">
+                <property name="text"><string>Erase Device</string></property>
+                <property name="styleSheet"><string>background-color: #f44336; color: white; font-weight: bold;</string></property>
+               </widget>
+              </item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+        </layout>
+       </widget>
+
+       <!-- ─────────────── TAB: Firmware/Erase ─────────────── -->
+       <widget class="QWidget" name="tab_firmware">
+        <attribute name="title"><string>Firmware/Erase</string></attribute>
+        <layout class="QVBoxLayout">
+
+         <item>
+          <widget class="QGroupBox" name="erase_group">
+           <property name="title"><string>Erase Operations</string></property>
+           <layout class="QVBoxLayout">
+            <item>
+             <widget class="QLabel" name="erase_info">
+              <property name="text"><string>⚠️ Warning: Erasing will permanently delete all data on the device!</string></property>
+              <property name="styleSheet"><string>color: #ff9800; font-weight: bold;</string></property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout">
+              <item>
+               <widget class="QPushButton" name="erase_fw_btn">
+                <property name="text"><string>Erase Device</string></property>
+                <property name="styleSheet"><string>background-color: #f44336; color: white; font-weight: bold;</string></property>
+               </widget>
+              </item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QGroupBox" name="firmware_group">
+           <property name="title"><string>Firmware Update</string></property>
+           <layout class="QVBoxLayout">
+            <item>
+             <widget class="QLabel">
+              <property name="text"><string>Update the T48 programmer firmware.
+Use UpdateT48.dat file from manufacturer.</string></property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Firmware File:</string></property></widget></item>
+              <item><widget class="QLineEdit" name="firmware_file"/></item>
+              <item><widget class="QPushButton" name="fw_browse_btn"><property name="text"><string>Browse...</string></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout">
+              <item>
+               <widget class="QPushButton" name="fw_update_btn">
+                <property name="text"><string>Update Firmware</string></property>
+                <property name="styleSheet"><string>background-color: #ff9800; color: white; font-weight: bold;</string></property>
+               </widget>
+              </item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+        </layout>
+       </widget>
+
+       <!-- ─────────────── TAB: Configuration ─────────────── -->
+       <widget class="QWidget" name="tab_config">
+        <attribute name="title"><string>Configuration</string></attribute>
+        <layout class="QVBoxLayout">
+
+         <item>
+          <widget class="QGroupBox" name="voltage_group">
+           <property name="title"><string>Voltage Settings (T48)</string></property>
+           <layout class="QVBoxLayout">
+
+            <item>
+             <layout class="QHBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>VPP (Programming):</string></property></widget></item>
+              <item>
+               <widget class="QComboBox" name="vpp_voltage">
+                <item><property name="text"><string>Default</string></property></item>
+                <item><property name="text"><string>9</string></property></item>
+                <item><property name="text"><string>9.5</string></property></item>
+                <item><property name="text"><string>10</string></property></item>
+                <item><property name="text"><string>11</string></property></item>
+                <item><property name="text"><string>11.5</string></property></item>
+                <item><property name="text"><string>12</string></property></item>
+                <item><property name="text"><string>12.5</string></property></item>
+                <item><property name="text"><string>13</string></property></item>
+                <item><property name="text"><string>13.5</string></property></item>
+                <item><property name="text"><string>14</string></property></item>
+                <item><property name="text"><string>14.5</string></property></item>
+                <item><property name="text"><string>15.5</string></property></item>
+                <item><property name="text"><string>16</string></property></item>
+                <item><property name="text"><string>16.5</string></property></item>
+                <item><property name="text"><string>17</string></property></item>
+                <item><property name="text"><string>18</string></property></item>
+                <item><property name="text"><string>21</string></property></item>
+                <item><property name="text"><string>25</string></property></item>
+               </widget>
+              </item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             </layout>
+            </item>
+
+            <item>
+             <layout class="QHBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>VDD (Write):</string></property></widget></item>
+              <item>
+               <widget class="QComboBox" name="vdd_voltage">
+                <item><property name="text"><string>Default</string></property></item>
+                <item><property name="text"><string>3.3</string></property></item>
+                <item><property name="text"><string>4</string></property></item>
+                <item><property name="text"><string>4.5</string></property></item>
+                <item><property name="text"><string>5</string></property></item>
+                <item><property name="text"><string>5.5</string></property></item>
+                <item><property name="text"><string>6.5</string></property></item>
+               </widget>
+              </item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             </layout>
+            </item>
+
+            <item>
+             <layout class="QHBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>VCC (Verify):</string></property></widget></item>
+              <item>
+               <widget class="QComboBox" name="vcc_voltage">
+                <item><property name="text"><string>Default</string></property></item>
+                <item><property name="text"><string>3.3</string></property></item>
+                <item><property name="text"><string>4</string></property></item>
+                <item><property name="text"><string>4.5</string></property></item>
+                <item><property name="text"><string>5</string></property></item>
+                <item><property name="text"><string>5.5</string></property></item>
+                <item><property name="text"><string>6.5</string></property></item>
+               </widget>
+              </item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             </layout>
+            </item>
+
+           </layout>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QGroupBox" name="spi_group">
+           <property name="title"><string>SPI Settings (T48)</string></property>
+           <layout class="QHBoxLayout">
+            <item><widget class="QLabel"><property name="text"><string>SPI Clock (MHz):</string></property></widget></item>
+            <item>
+             <widget class="QComboBox" name="spi_clock">
+              <item><property name="text"><string>Default</string></property></item>
+              <item><property name="text"><string>4</string></property></item>
+              <item><property name="text"><string>8</string></property></item>
+              <item><property name="text"><string>15</string></property></item>
+              <item><property name="text"><string>30</string></property></item>
+             </widget>
+            </item>
+            <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+           </layout>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QGroupBox" name="prog_options_group">
+           <property name="title"><string>Programming Options</string></property>
+           <layout class="QVBoxLayout">
+            <item>
+             <layout class="QHBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Pulse Delay (μsec):</string></property></widget></item>
+              <item>
+               <widget class="QSpinBox" name="pulse_delay">
+                <property name="minimum"><number>0</number></property>
+                <property name="maximum"><number>65535</number></property>
+                <property name="value"><number>0</number></property>
+               </widget>
+              </item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             </layout>
+            </item>
+            <item><widget class="QCheckBox" name="unprotect"><property name="text"><string>Unprotect before programming</string></property></widget></item>
+            <item><widget class="QCheckBox" name="protect"><property name="text"><string>Protect after programming</string></property></widget></item>
+           </layout>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QGroupBox" name="icsp_group">
+           <property name="title"><string>ICSP Settings</string></property>
+           <layout class="QVBoxLayout">
+            <item><widget class="QCheckBox" name="icsp_vcc"><property name="text"><string>Use ICSP with VCC</string></property></widget></item>
+            <item><widget class="QCheckBox" name="icsp_no_vcc"><property name="text"><string>Use ICSP without VCC</string></property></widget></item>
+           </layout>
+          </widget>
+         </item>
+
+         <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+        </layout>
+       </widget>
+
+       <!-- ─────────────── TAB: Advanced ─────────────── -->
+       <widget class="QWidget" name="tab_advanced">
+        <attribute name="title"><string>Advanced</string></attribute>
+        <layout class="QVBoxLayout">
+
+         <item>
+          <widget class="QGroupBox" name="logic_group">
+           <property name="title"><string>Logic/RAM IC Test</string></property>
+           <layout class="QVBoxLayout">
+            <item>
+             <widget class="QLabel">
+              <property name="text"><string>Test RAM and Logic ICs for proper functionality.
+VCC voltage can be set in Configuration tab.</string></property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout">
+              <item><widget class="QPushButton" name="logic_test_btn"><property name="text"><string>Run Logic Test</string></property></widget></item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QGroupBox" name="detect_group">
+           <property name="title"><string>SPI Device Auto-Detection</string></property>
+           <layout class="QVBoxLayout">
+            <item><widget class="QLabel"><property name="text"><string>Auto-detect SPI 25xx series devices.</string></property></widget></item>
+            <item>
+             <layout class="QHBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Bus Width:</string></property></widget></item>
+              <item>
+               <widget class="QComboBox" name="auto_detect_width">
+                <item><property name="text"><string>8-bit</string></property></item>
+                <item><property name="text"><string>16-bit</string></property></item>
+               </widget>
+              </item>
+              <item><widget class="QPushButton" name="auto_detect_btn"><property name="text"><string>Auto-Detect</string></property></widget></item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QGroupBox" name="custom_group">
+           <property name="title"><string>Custom Command</string></property>
+           <layout class="QVBoxLayout">
+            <item><widget class="QLabel"><property name="text"><string>Run custom minipro commands directly.</string></property></widget></item>
+            <item>
+             <layout class="QHBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Command:</string></property></widget></item>
+              <item>
+               <widget class="QLineEdit" name="custom_command">
+                <property name="placeholderText"><string>e.g., -p AT29C256@DIP28 -r output.bin</string></property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout">
+              <item><widget class="QPushButton" name="custom_run_btn"><property name="text"><string>Execute</string></property></widget></item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+        </layout>
+       </widget>
+
+      </widget>
+      <!-- end QTabWidget -->
+
+      <!-- ═══════════════════════ CONSOLE PANEL ═══════════════════════ -->
+      <widget class="QGroupBox" name="console_group">
+       <property name="title"><string>Console Output</string></property>
+       <layout class="QVBoxLayout">
+
+        <item>
+         <layout class="QHBoxLayout">
+          <item><widget class="QPushButton" name="clear_console_btn"><property name="text"><string>Clear Console</string></property></widget></item>
+          <item>
+           <widget class="QCheckBox" name="debug_mode">
+            <property name="text"><string>Debug Mode (show parsing)</string></property>
+            <property name="toolTip"><string>Show detailed progress parsing information</string></property>
+           </widget>
+          </item>
+          <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+         </layout>
+        </item>
+
+        <item>
+         <widget class="QTextEdit" name="console">
+          <property name="readOnly"><bool>true</bool></property>
+          <property name="styleSheet"><string>background-color: #1e1e1e; color: #d4d4d4;</string></property>
+         </widget>
+        </item>
+
+        <item>
+         <layout class="QHBoxLayout">
+          <item><widget class="QLabel" name="progress_label"><property name="text"><string>Ready</string></property></widget></item>
+          <item>
+           <widget class="QProgressBar" name="progress_bar">
+            <property name="visible"><bool>false</bool></property>
+            <property name="textVisible"><bool>true</bool></property>
+            <property name="value"><number>0</number></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+       </layout>
+      </widget>
+
+     </widget>
+     <!-- end QSplitter -->
+    </item>
+
+   </layout>
+  </widget>
+  <!-- end centralwidget -->
+
+  <widget class="QStatusBar" name="statusbar"/>
+
+ </widget>
+ <!-- end MiniProGUI -->
+
+ <resources/>
+ <connections/>
+</ui>
